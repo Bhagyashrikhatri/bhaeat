@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Krishna Fancy & Stationery Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f8f8;
+        }
+
+        header {
+            background-color: #ff4d6d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1ebe5d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #222;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Krishna Fancy & Stationery Store</h1>
+    <p>All Types of Fancy & Stationery Items Available</p>
+</header>
+
+<div class="products">
+
+    <!-- Product 1 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350" alt="Notebooks">
+        <h3>Notebooks</h3>
+        Quantity:
+        <input type="number" id="qty1" min="1" value="1">
+        <br>
+        <button onclick="orderProduct('Notebooks', 'qty1')">Order on WhatsApp</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07" alt="Pens">
+        <h3>Pens</h3>
+        Quantity:
+        <input type="number" id="qty2" min="1" value="1">
+        <br>
+        <button onclick="orderProduct('Pens', 'qty2')">Order on WhatsApp</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0ff" alt="School Bags">
+        <h3>School Bags</h3>
+        Quantity:
+        <input type="number" id="qty3" min="1" value="1">
+        <br>
+        <button onclick="orderProduct('School Bags', 'qty3')">Order on WhatsApp</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1524678714210-9917a6c619c2" alt="Color Pens">
+        <h3>Color Pens</h3>
+        Quantity:
+        <input type="number" id="qty4" min="1" value="1">
+        <br>
+        <button onclick="orderProduct('Color Pens', 'qty4')">Order on WhatsApp</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238" alt="Gift Items">
+        <h3>Fancy Gift Items</h3>
+        Quantity:
+        <input type="number" id="qty5" min="1" value="1">
+        <br>
+        <button onclick="orderProduct('Fancy Gift Items', 'qty5')">Order on WhatsApp</button>
+    </div>
+
+</div>
+
+<footer>
+    📍 Krishna Fancy & Stationery Store <br>
+    📞 WhatsApp Orders: 8309509014
+</footer>
+
+<script>
+    function orderProduct(productName, qtyId) {
+        var quantity = document.getElementById(qtyId).value;
+        var message = "Hello Krishna Fancy & Stationery Store,%0A I want to order:%0A Product: " 
+                        + productName + "%0A Quantity: " + quantity;
+        var phone = "918309509014";
+        var url = "https://wa.me/" + phone + "?text=" + message;
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>
